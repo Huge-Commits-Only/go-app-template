@@ -57,7 +57,8 @@ PORT=18080 go run ./cmd/app   # http://localhost:18080/
 | Dependabot Auto-Merge | `dependabot-auto-merge.yml` | PR od Dependabota | Łatki i drobne wersje scalają się same po przejściu wymaganych checków; duże wersje czekają na człowieka. Merge tokenem workflowu nie uruchamia workflowów na `main`, więc obraz z nową zależnością powstaje przy następnym merge'u |
 | PR Automation | `pr-automation.yml` | nowy PR | Autor, reviewer i etykiety z nazwy brancha |
 | Release Draft | `release-draft.yml` | `main` | Szkic notatek wydania |
-| Docker Image Publish | `docker-build.yml` | `main` | Obraz amd64 + arm64 w GHCR z atestacją pochodzenia i SBOM (atestacja: repo publiczne) |
+| Docker Image Publish | `docker-build.yml` | `main` | Obraz amd64 + arm64 w GHCR (`latest` + `sha-<commit>`) z atestacją pochodzenia i SBOM (atestacja: repo publiczne) |
+| Release Image | `release-image.yml` | opublikowanie wydania, ręcznie | Daje obrazowi z commita wydania tag wersji (`1.4.2`) bez przebudowy, więc skrót i atestacja zostają te same |
 
 Sam szablon niczego nie publikuje. Etykiety z nazwy brancha: `feat/*` → `enhancement` · `fix/*` → `bug` · `docs/*` → `documentation` · `chore/*` → `chore` · `deps/*` → `dependencies`
 
