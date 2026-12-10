@@ -52,12 +52,15 @@ jobs:
           sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${TAG}" --jq .sha)
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           source="${image}:sha-${sha::7}"
-          # A release published right after a merge can come before main has built its image.
+          # A release published right after a merge can come before main has built its image. By hand there
+          # is no waiting: in a private repository a wait costs minutes.
           # shortcut: main builds no image for a merge by Dependabot's auto-merge, so a release on such a commit
           # fails here; if that happens, let docker-build.yml run on workflow_dispatch and start it from this job.
-          for i in $(seq 60); do
+          tries=1
+          [ "$GITHUB_EVENT_NAME" = release ] && tries=60
+          for i in $(seq "$tries"); do
               docker buildx imagetools inspect "$source" > /dev/null 2>&1 && break
-              if [ "$i" = 60 ]; then
+              if [ "$i" = "$tries" ]; then
                   echo "❌ No ${source}: main has built no image for this commit."
                   exit 1
               fi
